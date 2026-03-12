@@ -1,0 +1,11 @@
+<%= render "shared/form_errors", object: @post%>
+
+<%= form_with model: @post do |form|%>
+    <div style="display: flex; flex-direction: column; width: 100px;">
+        <%= form.label :title%>
+        <%= form.text_field :title%>
+        <%= form.label :text%>
+        <%= form.text_field :text%>
+    </div>
+    <%= form.submit%>
+<%end%>

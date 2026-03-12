@@ -1,0 +1,23 @@
+<nav style="display: flex;">
+    <% if user_signed_in? %>
+        <%= button_to "Logout", destroy_user_session_path, method: :delete %>
+        <%= button_to "Create Post", new_post_path, method: :get %>
+    <% end %>
+
+    <% unless user_signed_in? %>
+        <%= button_to "Sign up", new_user_registration_path, method: :get %>
+        <%= button_to "Sign in", new_user_session_path, method: :get %>
+    <%end%>
+</nav>
+
+<div class="posts">
+    <% @posts.each do |post| %>
+        <div class="post">
+            <h1 class="title"><%= post.title %></h1>
+            <p><%= post.text %></p>
+            <% if user_signed_in? %>
+                <p>Criador: <%= post.user.email%></p>
+            <% end %>
+        </div>
+    <%end%>
+</div>

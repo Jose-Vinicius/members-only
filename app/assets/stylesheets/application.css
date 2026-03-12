@@ -8,3 +8,20 @@
  *
  * Consider organizing styles into separate files for maintainability.
  */
+
+
+ .posts {
+    display: flex;
+    flex-direction: row;
+    width: 90vw;
+ }
+ .post{
+    margin: 10px;
+    padding: 5px;
+    width: 400px;
+    background-color: gray;
+ }
+
+ .post .title{
+    color: white
+ }
